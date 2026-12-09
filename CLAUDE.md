@@ -68,7 +68,7 @@ Roles propuestos; confirma y anota el nombre en cada proyecto.
 
 - Referencia gráfica: la del Mineduc, https://staticv3.mineduc.cl/
 - Autenticación: usuario y contraseña propios del sistema; LDAP sobre conexión cifrada como evolución.
-- Inicio de sesión: reCAPTCHA v3 (por puntaje). NUNCA desafíos de identificar imágenes.
+- Inicio de sesión: reCAPTCHA v3 (por puntaje), con la licencia corporativa de pago del Ministerio. NUNCA desafíos de identificar imágenes. No usar claves de prueba de Google fuera del ambiente local.
 - Intentos de clave: máximo 3 fallidos. Al tercero, bloqueo de 15 minutos, con desbloqueo automático o antes por el Administrador. El contador se reinicia al ingresar bien.
 - Puntaje de reCAPTCHA: mínimo 0,5, ajustable con el uso real. Con puntaje bajo, rechazar y permitir reintentar en 30 segundos.
 - Claves de reCAPTCHA: las entrega el responsable del proyecto; la secreta va en Vault, nunca en el repositorio ni en un chat.
