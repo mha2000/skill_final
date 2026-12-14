@@ -22,6 +22,7 @@ Arquetipo para proyectos del Ministerio de Educación de Chile (Mineduc).
 | JUnit Jupiter | 6 |
 | Compilación | Maven |
 | Pantallas | Thymeleaf con Bootstrap |
+| Generación de PDF | API PDF del Mineduc, con plantillas HTML (.claude/skills/arquitectura/api-pdf.md) |
 
 - Pruebas: Mockito, AssertJ, Testcontainers. Cobertura: JaCoCo.
 - Repositorio: Git en GitHub. CI/CD: Jenkins Freestyle.
@@ -74,6 +75,7 @@ Roles propuestos; confirma y anota el nombre en cada proyecto.
 - Claves de reCAPTCHA: las entrega el responsable del proyecto; la secreta va en Vault, nunca en el repositorio ni en un chat.
 - Si Google no responde: se permite el ingreso con usuario y contraseña, se mantiene el límite de intentos y se genera una alerta.
 - Mensaje de ingreso fallido: «No fue posible ingresar», sin revelar si el usuario existe.
+- Generación de PDF: API PDF del Mineduc. Desarrollo local y QA usan https://webdockerdesa.mineduc.cl/api-pdf; producción tiene su propia URL. La URL se configura por ambiente, nunca fija en el código. Definición y uso en .claude/skills/arquitectura/api-pdf.md.
 - Analítica de uso: Google Analytics. El ID de medición lo entrega el responsable del proyecto. Se miden pantallas visitadas, uso de las funciones principales, errores y dispositivos.
 
 ## Decisiones del proyecto
@@ -105,3 +107,4 @@ Roles propuestos; confirma y anota el nombre en cada proyecto.
 - Quién decide una reversa.
 - Revisión legal de datos personales y de Google Analytics.
 - Qué hacer si el navegador no puede cargar reCAPTCHA pero el servidor sí llega a Google.
+- API PDF: URL de producción, autenticación, sintaxis de las plantillas y quién las registra (detalle en .claude/skills/arquitectura/api-pdf.md).
