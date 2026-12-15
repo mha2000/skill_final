@@ -26,6 +26,7 @@ Diseña o revisa sin escribir código. Usa el stack de CLAUDE.md y no propongas 
   - Las utilidades sin reglas de negocio (exportar a CSV o Excel, formatos) van en un módulo compartido sin dependencias (por ejemplo, comun), no en el módulo que las usó primero.
   - Si un módulo necesita un dato de otro para filtrar o listar, guarda una copia controlada de ese dato (por ejemplo, el RUT en la tabla de usuarios) en lugar de consultar las tablas ajenas. Indica en el diseño quién la mantiene al día.
 - Toda dependencia nueva entre módulos se declara en allowedDependencies y se registra en el diseño.
+- Documentación técnica generada desde el código (módulos, base de datos, Javadoc) y dónde publicarla: ver documentacion-tecnica.md, en esta carpeta.
 
 ## Modelo de datos
 

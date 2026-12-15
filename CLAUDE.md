@@ -6,10 +6,23 @@ Arquetipo para proyectos del Ministerio de Educación de Chile (Mineduc).
 
 ## Cómo usar este arquetipo
 
-1. Copia este repositorio para el proyecto nuevo.
+1. Crea el repositorio del proyecto con «Use this template» desde el arquetipo, en la organización del equipo y con la visibilidad que indica la skill revision (configuracion-github.md). Agrega el arquetipo como remoto para actualizarlo después (ver «Actualizar desde el arquetipo»).
 2. Revisa los valores por defecto y registra los cambios en «Decisiones del proyecto».
 3. Completa los requisitos (skill requisitos) y la matriz de permisos.
 4. Resuelve los pendientes antes de diseñar lo que dependa de ellos.
+
+## Actualizar desde el arquetipo
+
+El arquetipo mejora con lo que aprende cada proyecto. Para traer esas mejoras sin perder lo propio del proyecto:
+
+1. El proyecto tiene el arquetipo como remoto: `git remote add arquetipo <dirección del arquetipo>`.
+2. Al empezar cada etapa, o cuando el arquetipo publique cambios, compara: `git fetch arquetipo` y `git diff HEAD arquetipo/main -- .claude/skills .github .gitignore .gitattributes`.
+3. Adopta los cambios en una rama y un pull request propios («Actualizar desde el arquetipo al <fecha>»). Nunca integres el arquetipo completo: solo los archivos genéricos.
+4. Lo propio del proyecto no se reemplaza; se revisa a mano:
+   - CLAUDE.md: copia las reglas nuevas, conservando las decisiones, pendientes, nombres y valores del proyecto.
+   - Archivos que solo existen en el proyecto: diseno-proyecto.md, requisitos-proyecto.md, la matriz de permisos completa y los planes en docs/.
+5. Si una regla nueva del arquetipo choca con una decisión del proyecto, prevalece la decisión registrada; si conviene cambiarla, se decide y se registra.
+6. Al revés: si el proyecto aprende algo útil para otros, propónlo al arquetipo con su propio pull request.
 
 ## Stack
 
@@ -58,6 +71,14 @@ Roles propuestos; confirma y anota el nombre en cada proyecto.
 | Migración de datos | Responsable del producto | <nombre> |
 | Producción | DevOps | <nombre> |
 
+Aprobación del código en GitHub:
+
+- GitHub no permite aprobar un pull request propio. Si Claude sube las ramas con la cuenta del responsable, ese responsable aparece como autor y no puede registrar la aprobación que exige «Código: otra persona del equipo».
+- Cada proyecto elige una de estas formas y la registra en «Decisiones del proyecto»:
+  1. Cuenta de servicio para Claude (recomendada): Claude sube las ramas y abre los pull requests con una cuenta propia, sin permiso para integrar en la rama principal; el responsable revisa y aprueba en GitHub.
+  2. Segundo revisor: otra persona del equipo aprueba cada pull request en GitHub.
+- Mientras no exista ninguna de las dos, cada pull request indica en su descripción quién lo revisó y cuándo, y la protección de la rama principal no puede exigir aprobaciones (ver la skill revision).
+
 ## Criterio de terminado por tarea
 
 - Cumple sus criterios de aceptación, con pruebas que citan el requisito.
@@ -100,7 +121,6 @@ Roles propuestos; confirma y anota el nombre en cada proyecto.
 - Si Jenkins llama a Portainer por API o por webhook.
 - Cómo llegan los secretos de Vault a los pods.
 - Cómo se comparten las sesiones entre réplicas.
-- Flujo y nombres de ramas.
 - Retención de logs.
 - Plazos de corrección por severidad y quién aprueba excepciones.
 - Manifiestos (YAML, Kustomize o Helm), réplicas, escalado y estrategia de despliegue.

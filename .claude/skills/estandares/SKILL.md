@@ -10,9 +10,18 @@ Versiones y herramientas: ver CLAUDE.md.
 ## Forma de trabajo
 
 - Sigue el plan aprobado y el estilo del código existente.
-- Una rama por tarea; sin commits directos a la rama principal.
-- Commits pequeños y claros, que compilen y pasen las pruebas.
+- Una rama por paso del plan, desde la rama principal actualizada, sin commits directos a la rama principal:
+  - feature/<etapa>-<paso>-<nombre> para funciones, por ejemplo feature/E1-P5-consejo.
+  - fix/<etapa>-<descripción> para correcciones, por ejemplo fix/E1-sesion-numero.
+  - Cada proyecto puede cambiar estos nombres y lo registra en «Decisiones del proyecto».
+- Commits pequeños, que compilen y pasen las pruebas; uno por paso del plan.
+- Mensaje del commit:
+  - Primera línea: «<etapa>-<paso>: qué hace (requisitos)», por ejemplo «E1-P6A.3: pantallas PT-05 Catálogos (RF-CAT-001)».
+  - Cuerpo: qué cambió y por qué, decisiones que aplica y ajustes respecto del plan.
+  - Si el commit lo escribe Claude, termina con la línea Co-Authored-By que indica el modelo, para distinguirlo de lo que escribe una persona (CLAUDE.md: lo que escribe Claude lo aprueba el responsable; lo que modifica una persona requiere otro revisor).
+- Si la rama principal avanzó mientras se trabajaba, se trae a la rama con merge, no con rebase, y se vuelve a verificar con mvn clean verify antes de subir.
 - Integra solo mediante pull request. Sin push forzado en ramas compartidas.
+- Nunca `git add -A` ni `git add .`: agrega los archivos por su ruta, para no subir por error archivos personales o con datos.
 - Si se sube un secreto, avisa de inmediato para revocarlo.
 
 ## Código
