@@ -22,6 +22,8 @@ Nunca lances el job de producción ni cambies ese clúster por tu cuenta. Lo hac
 - Imagen con versión explícita, nunca latest.
 - Sondas de inicio, disponibilidad y vida con Actuator, por acceso interno.
 - Requests y limits. Secretos desde Vault.
+- Apagado ordenado (server.shutdown=graceful) y actualización gradual, para que un despliegue no corte solicitudes en curso.
+- Página de error del ingress: cuando no hay pods disponibles o se agota el tiempo (502, 503 y 504), el ingress responde con una página estática con el estilo del sistema, «El sistema no está disponible en este momento. Intente en unos minutos», nunca con la página por omisión del proxy. La página se versiona con los manifiestos.
 
 ## Jenkins
 

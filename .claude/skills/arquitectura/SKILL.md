@@ -99,3 +99,5 @@ Diseña o revisa sin escribir código. Usa el stack de CLAUDE.md y no propongas 
 - Métricas con Prometheus.
 - Logs estructurados en JSON, recogidos por Alloy hacia Loki.
 - Tableros y alertas en Grafana.
+- Alerta cuando sube la tasa de respuestas 5xx (métrica http_server_requests de Prometheus) y cuando el ingress responde 502, 503 o 504.
+- Cada solicitud lleva un código de seguimiento en sus logs (MDC), el mismo que ve el usuario en la página de error.

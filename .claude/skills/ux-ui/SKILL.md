@@ -82,6 +82,20 @@ Sin confirmar. Revísalos con el usuario antes de dar por aprobado un diseño.
 - Expira tras 30 minutos sin actividad.
 - Avisa 2 minutos antes y permite continuar, sin perder lo escrito.
 
+## Errores
+
+- Una página de error común, con el estilo del sistema y un mensaje por estado, sin traza, nombres de clase, SQL ni mensaje técnico:
+  - 400: «La solicitud no es válida».
+  - 403: «No tiene permiso para realizar esta operación».
+  - 404 (dirección o registro que no existe) y 405: «La página solicitada no existe».
+  - 413 (archivo demasiado grande): «El archivo supera el máximo de <n> MB», en la misma pantalla cuando sea posible.
+  - 500: «No fue posible completar la operación. Intente nuevamente», con un código de seguimiento.
+  - 503 (base de datos u otro servicio caído): «El servicio no está disponible; intente en unos minutos», con un código de seguimiento.
+- Código de seguimiento: cada solicitud tiene un identificador que va en todos sus registros de log. La página de 500 y 503 lo muestra para que el usuario lo entregue a soporte.
+- Cada error se registra una vez: ERROR para 500 y 503, con el código y la excepción; WARN para 403 y 413; los 404 comunes no se registran como error.
+- Prueba la página de cada estado: mensaje, estado HTTP, ausencia de detalle técnico y código de seguimiento en la página y en el log.
+- 502, 503 y 504 que produce el ingress cuando no hay pods disponibles no llegan a la aplicación: ver «Página de error del ingress» en la skill desplegar.
+
 ## Librerías gráficas
 
 - Bootstrap, jQuery y demás librerías se incluyen con Maven (WebJars), no por CDN, para versionarlas y escanearlas.
