@@ -58,12 +58,24 @@ Sin confirmar. Revísalos con el usuario antes de dar por aprobado un diseño.
 - Estados claros: éxito, error, sin datos y procesando.
 - Confirmación antes de anular, cargar datos o ejecutar procesos irreversibles, indicando el efecto.
 - Listas con paginación, filtros y orden resueltos en el servidor.
+- Un registro que no existe muestra «La página solicitada no existe» (404) en todas las pantallas, con un manejador común; nunca un error general ni el detalle técnico.
+- Quien puede ver pero no modificar ve la ficha con los campos deshabilitados y un aviso («Puede ver este registro, pero no modificarlo»), sin el botón Guardar.
+- Lo que se agrega con JavaScript también funciona sin él. Por ejemplo, una tabla editable trae filas en blanco, y una fila se quita vaciándola.
+
+## Tablas paramétricas
+
+- Usa una pantalla genérica para todas las tablas paramétricas simples: lista de tablas agrupadas, grilla con búsqueda, filtros, estado (activos o inactivos) y exportación, y una ficha armada con la descripción de cada tabla. No hagas una pantalla por tabla.
+- Desactivar y reactivar en lugar de eliminar, con confirmación que indique el efecto.
+- Las listas de selección ofrecen solo valores activos; si un registro ya tiene un valor inactivo, se muestra con la marca «(inactivo)».
+- Criterio de los datos (fuente, semilla y vigencias): ver .claude/skills/arquitectura/datos-de-referencia.md.
 
 ## Exportación
 
 - Se genera en el servidor y solo con el permiso E de la matriz.
 - Respeta el alcance del usuario y los filtros aplicados.
 - Neutraliza los valores que Excel pueda ejecutar como fórmula.
+- Cada exportación queda auditada: quién, qué lista, filtros, formato y cantidad de filas.
+- CSV con BOM y punto y coma, para que Excel en español lo abra bien; Excel (.xlsx) con encabezados en la primera fila.
 
 ## Sesión
 

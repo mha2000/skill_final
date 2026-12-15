@@ -28,6 +28,11 @@ Versiones y herramientas: ver CLAUDE.md.
 
 - Cada cambio va en una migración nueva. Nunca edites una aplicada.
 - No elimines ni renombres columnas en la misma versión que deja de usarlas.
+- Configura `spring.jpa.hibernate.ddl-auto=validate`: Hibernate compara las entidades con las tablas al partir y la aplicación no inicia si no coinciden. Nunca uses update ni create en un ambiente compartido.
+- Tipos que Hibernate exige: la columna de orden de una lista (@OrderColumn) es int, no smallint.
+- Fechas con hora: en la base, timestamptz; en Java, Instant con JPA. Con JdbcClient o JdbcTemplate pasa OffsetDateTime, porque el driver de PostgreSQL no acepta Instant como parámetro.
+- Si el SQL se arma en el código (por ejemplo, un servicio genérico para varias tablas), los nombres de tabla y columna salen solo de definiciones del código, nunca de lo que envía el usuario. Los valores van siempre como parámetros, y una prueba verifica que esos nombres sean identificadores válidos.
+- Los filtros, el orden y la paginación de una lista se resuelven en la base. El campo de orden sale de una lista permitida, no del texto recibido.
 
 ## Seguridad y logs
 
