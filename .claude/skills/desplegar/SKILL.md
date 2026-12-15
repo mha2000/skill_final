@@ -31,6 +31,17 @@ Nunca lances el job de producción ni cambies ese clúster por tu cuenta. Lo hac
 - Jobs separados para pruebas y producción, con acceso restringido al segundo.
 - El job falla si los pods no quedan listos.
 
+## Versiones
+
+- Cada entrega que pueda llegar a un ambiente compartido (QA u operaciones) lleva una etiqueta de Git en la rama principal, con versión semántica: v<mayor>.<menor>.<parche>, por ejemplo v0.1.0 al cerrar la etapa E1.
+  - Mayor: cambio incompatible para los usuarios o para otros sistemas.
+  - Menor: funciones nuevas (por ejemplo, una etapa o un paso con pantallas nuevas).
+  - Parche: solo correcciones.
+- La etiqueta es anotada (git tag -a) y su mensaje resume lo que incluye y cita los pull requests.
+- La versión del pom.xml, la etiqueta de Git y la de la imagen de contenedor son la misma; así una imagen en un ambiente lleva al commit exacto. Nunca latest.
+- Jenkins construye la imagen desde la etiqueta, no desde una rama.
+- Antes de las etiquetas de versión, y mientras el pipeline no exista, se puede marcar el cierre de cada paso con su pull request integrado; la etiqueta se crea al cerrar la etapa.
+
 ## Publicación
 
 1. Construir una sola imagen, escanearla y subirla al registro.

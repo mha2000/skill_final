@@ -1,0 +1,29 @@
+# Revisión obligatoria del responsable cuando cambian archivos sensibles. Reemplace <responsable> por el usuario
+# o equipo de GitHub (por ejemplo, @organizacion/arquitectura) y regístrelo en CLAUDE.md.
+# Solo obliga si la protección de la rama principal exige la revisión de los dueños del código.
+
+# Reglas del proyecto, skills y configuración del repositorio
+/CLAUDE.md                          @<responsable>
+/.claude/                           @<responsable>
+/.github/                           @<responsable>
+/.gitignore                         @<responsable>
+/.gitattributes                     @<responsable>
+
+# Dependencias y configuración de la aplicación
+/pom.xml                            @<responsable>
+/src/main/resources/application*.yml @<responsable>
+/.env.example                       @<responsable>
+
+# Base de datos: migraciones Flyway (una aplicada no se modifica)
+/src/main/resources/db/migration/   @<responsable>
+
+# Seguridad: autenticación, permisos y sesiones
+**/*Seguridad*.java                 @<responsable>
+**/acceso/                          @<responsable>
+
+# Fuentes oficiales de las semillas (datos-de-referencia.md)
+/docs/fuentes/                      @<responsable>
+
+# Despliegue
+/despliegue/                        @<responsable>
+/Jenkinsfile                        @<responsable>
