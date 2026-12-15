@@ -22,6 +22,10 @@ Lee primero CLAUDE.md. El documento del proyecto se escribe en requisitos-proyec
    - Quién accede, cuánto se conservan y cómo se eliminan.
    - Cómo se atienden las solicitudes de las personas sobre sus datos.
    - Diseña pensando en la Ley 21.719 de Chile (vigencia: 15 de octubre de 2027) y pide validación legal.
-4. Escribe criterios de aceptación comprobables con una prueba.
+4. Pregunta por la normativa y los datos de referencia:
+   - Qué leyes, decretos, reglamentos, dictámenes o circulares definen reglas del sistema.
+   - Qué listas oficiales usa (AFP, Isapres, territorio, bancos) y qué valores cambian en el tiempo.
+   - Regístralos según .claude/skills/arquitectura/datos-de-referencia.md.
+5. Escribe criterios de aceptación comprobables con una prueba.
    Define roles, alcances y permisos en matriz-permisos.md, en esta misma carpeta.
-5. Guarda el resultado en requisitos-proyecto.md, en esta misma carpeta, y espera aprobación.
+6. Guarda el resultado en requisitos-proyecto.md, en esta misma carpeta, y espera aprobación.

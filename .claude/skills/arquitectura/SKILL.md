@@ -40,6 +40,10 @@ Diseña o revisa sin escribir código. Usa el stack de CLAUDE.md y no propongas 
 - Dependencias: spring-boot-starter-flyway y flyway-database-postgresql.
 - Auditoría de cambios desde el primer día: registrar quién cambió cada dato, cuándo y el valor anterior, incluidas las anulaciones y los procesos masivos.
 
+## Datos de referencia y normativa
+
+- Tablas paramétricas de fuente oficial (AFP, Isapres, territorio y otras), su semilla, vigencias y respaldo, y normativa que afecta al sistema: ver datos-de-referencia.md, en esta carpeta.
+
 ## Documentos PDF
 
 - Todo PDF que emita el sistema se genera con la API PDF del Mineduc, a partir de plantillas HTML: definición, ambientes, forma de integrarla y pendientes en api-pdf.md, en esta carpeta.
