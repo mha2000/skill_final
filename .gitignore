@@ -8,3 +8,5 @@
 # Excepción: datos de prueba anonimizados
 !**/src/test/resources/**/*.xlsx
 !**/src/test/resources/**/*.csv
+# Excepción: fuentes oficiales públicas, sin datos personales, registradas en docs/fuentes/README.md
+!docs/fuentes/*.xls

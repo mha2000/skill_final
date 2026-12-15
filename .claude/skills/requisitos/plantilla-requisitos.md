@@ -28,13 +28,19 @@ Usuarios esperados, volumen, tiempos de respuesta y disponibilidad.
 |---|---|
 | <regla> | <quién o qué documento> |
 
-## 6. Datos
+## 6. Normativa
+
+| Norma (tipo, número y año) | Organismo y publicación | Artículos | Reglas que origina | Dirección oficial y fecha de consulta |
+|---|---|---|---|---|
+| <Ley 21.719> | <Congreso, Diario Oficial dd-mm-aaaa> | <art.> | <RN-nnn> | <URL, dd-mm-aaaa> |
+
+## 7. Datos
 Datos personales, migración inicial y datos de prueba (anonimizados; no subir archivos reales al repositorio).
 
-## 7. Integraciones
+## 8. Integraciones
 
-## 8. Fuera de alcance
+## 9. Fuera de alcance
 
-## 9. Criterios de término
+## 10. Criterios de término
 
-## 10. Supuestos, riesgos y puntos abiertos
+## 11. Supuestos, riesgos y puntos abiertos

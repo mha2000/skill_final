@@ -41,7 +41,7 @@ Arquetipo para proyectos del Ministerio de Educación de Chile (Mineduc).
 - Nada de secretos en el código, los commits ni los logs.
 - Nadie integra su propio cambio sin la aprobación de otra persona.
 - No desplegar en producción sin aprobación de DevOps.
-- Nunca subir al repositorio planillas, volcados ni archivos con datos reales. Las pruebas usan datos anonimizados.
+- Nunca subir al repositorio planillas, volcados ni archivos con datos reales. Las pruebas usan datos anonimizados. Excepción: copias de fuentes oficiales públicas, sin datos personales, en docs/fuentes/ (ver datos-de-referencia.md en la skill arquitectura).
 
 ## Aprobaciones por etapa
 
@@ -108,3 +108,4 @@ Roles propuestos; confirma y anota el nombre en cada proyecto.
 - Revisión legal de datos personales y de Google Analytics.
 - Qué hacer si el navegador no puede cargar reCAPTCHA pero el servidor sí llega a Google.
 - API PDF: URL de producción, autenticación, sintaxis de las plantillas y quién las registra (detalle en .claude/skills/arquitectura/api-pdf.md).
+- Responsable y frecuencia de revisión de las tablas paramétricas de fuente oficial y de la normativa que afecta al sistema.
