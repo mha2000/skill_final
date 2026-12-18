@@ -90,7 +90,7 @@ Aprobación del código en GitHub:
 ## Valores por defecto
 
 - Referencia gráfica: la del Mineduc, https://staticv3.mineduc.cl/
-- Autenticación: usuario y contraseña propios del sistema; LDAP sobre conexión cifrada como evolución.
+- Autenticación: LDAP sobre conexión cifrada (LDAPS), más una cuenta de Administrador de emergencia propia del sistema.
 - Inicio de sesión: reCAPTCHA v3 (por puntaje). NUNCA desafíos de identificar imágenes.
 - Intentos de clave: máximo 3 fallidos. Al tercero, bloqueo de 15 minutos, con desbloqueo automático o antes por el Administrador. El contador se reinicia al ingresar bien.
 - Puntaje de reCAPTCHA: mínimo 0,5, ajustable con el uso real. Con puntaje bajo, rechazar y permitir reintentar en 30 segundos.
