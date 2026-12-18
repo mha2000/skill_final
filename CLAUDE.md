@@ -110,23 +110,10 @@ El registro está en docs/decisiones.md, una línea por decisión con fecha, nú
 
 ## Pendientes (no suponer respuestas)
 
-- Versión de Bootstrap (la referencia gráfica usa 5.3.0) y si sus recursos se enlazan o se copian.
-- Si la referencia gráfica vigente es static3 o static4.
-- Si las pantallas actualizan partes sin recargar (por ejemplo, con HTMX).
-- Navegadores y tamaños de pantalla soportados.
-- Nivel de accesibilidad (propuesto: WCAG 2.2 AA).
-- Directorio LDAP.
-- Si se usa doble factor, servidor de correo y recuperación de acceso.
-- Repositorio de artefactos (Nexus o Artifactory) y registro de imágenes.
-- Cómo valida Jenkins Freestyle los pull requests y reporta a GitHub.
-- Si Jenkins llama a Portainer por API o por webhook.
-- Cómo llegan los secretos de Vault a los pods.
-- Cómo se comparten las sesiones entre réplicas.
-- Retención de logs.
-- Plazos de corrección por severidad y quién aprueba excepciones.
-- Manifiestos (YAML, Kustomize o Helm), réplicas, escalado y estrategia de despliegue.
-- Quién decide una reversa.
-- Revisión legal de datos personales y de Google Analytics.
-- Qué hacer si el navegador no puede cargar reCAPTCHA pero el servidor sí llega a Google.
+- Datos del directorio LDAP: tipo de directorio, servidor y puerto (LDAPS), base de búsqueda, cuenta de servicio (su clave va en Vault) y quién la entrega.
+- Cuál es el repositorio de artefactos (Nexus o Artifactory) y el registro de imágenes existentes, sus direcciones y cómo se autentica Jenkins en ellos (credenciales en Vault o en Jenkins, nunca en el repositorio).
+- BLOQUEANTE para CI: GitHub no alcanza a Jenkins y Jenkins tampoco sale a GitHub, así que hoy no puede traer el código ni publicar estados. DevOps debe decidir cómo se conectan (propuesta: abrir solo salida de Jenkins hacia github.com por proxy o regla de firewall; alternativa: espejo interno del repositorio) y qué plugin detecta los pull requests.
+- Cómo llegan a los pods las claves de Vault (propuesta: inyector de Vault, o External Secrets si no existe; Spring Cloud Vault solo si ninguno es posible) y cómo recibe la aplicación las propiedades del repositorio Git (Spring Cloud Config Server o copia al pod). Lo decide DevOps según lo instalado en el clúster.
+- Revisión legal de datos personales y de Google Analytics: la solicita el responsable del producto al área jurídica antes de las pruebas de aceptación (consultar si el sistema trata datos personales y qué normas aplican, si Google Analytics puede usarse en un sistema del Estado dado que envía datos fuera del país, y plazos de conservación y accesos). Mientras no haya dictamen, Google Analytics queda desactivado por defecto, con un interruptor de configuración, y no recibe datos personales ni identificadores de usuario.
 - API PDF: URL de producción, autenticación, sintaxis de las plantillas y quién las registra (detalle en .claude/skills/arquitectura/api-pdf.md).
 - Responsable y frecuencia de revisión de las tablas paramétricas de fuente oficial y de la normativa que afecta al sistema.
