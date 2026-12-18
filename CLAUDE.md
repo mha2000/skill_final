@@ -1,13 +1,13 @@
 # Reglas del proyecto
 
-Fuente única de versiones, decisiones y pendientes. Las skills en .claude/skills/ remiten aquí.
+Fuente única de reglas, versiones y pendientes. Las decisiones del proyecto están en docs/decisiones.md. Las skills en .claude/skills/ remiten aquí.
 
 Arquetipo para proyectos del Ministerio de Educación de Chile (Mineduc).
 
 ## Cómo usar este arquetipo
 
 1. Crea el repositorio del proyecto con «Use this template» desde el arquetipo, en la organización del equipo y con la visibilidad que indica la skill revision (configuracion-github.md). Agrega el arquetipo como remoto para actualizarlo después (ver «Actualizar desde el arquetipo»).
-2. Revisa los valores por defecto y registra los cambios en «Decisiones del proyecto».
+2. Revisa los valores por defecto y registra los cambios en docs/decisiones.md.
 3. Completa los requisitos (skill requisitos) y la matriz de permisos.
 4. Resuelve los pendientes antes de diseñar lo que dependa de ellos.
 
@@ -19,8 +19,8 @@ El arquetipo mejora con lo que aprende cada proyecto. Para traer esas mejoras si
 2. Al empezar cada etapa, o cuando el arquetipo publique cambios, compara: `git fetch arquetipo` y `git diff HEAD arquetipo/main -- .claude/skills .github .gitignore .gitattributes`.
 3. Adopta los cambios en una rama y un pull request propios («Actualizar desde el arquetipo al <fecha>»). Nunca integres el arquetipo completo: solo los archivos genéricos.
 4. Lo propio del proyecto no se reemplaza; se revisa a mano:
-   - CLAUDE.md: copia las reglas nuevas, conservando las decisiones, pendientes, nombres y valores del proyecto.
-   - Archivos que solo existen en el proyecto: diseno-proyecto.md, requisitos-proyecto.md, la matriz de permisos completa y los planes en docs/.
+   - CLAUDE.md: copia las reglas nuevas, conservando los pendientes, nombres y valores del proyecto.
+   - Archivos que solo existen en el proyecto: diseno-proyecto.md, requisitos-proyecto.md, la matriz de permisos completa, docs/decisiones.md y los planes en docs/.
 5. Si una regla nueva del arquetipo choca con una decisión del proyecto, prevalece la decisión registrada; si conviene cambiarla, se decide y se registra.
 6. Al revés: si el proyecto aprende algo útil para otros, propónlo al arquetipo con su propio pull request.
 
@@ -54,6 +54,7 @@ El arquetipo mejora con lo que aprende cada proyecto. Para traer esas mejoras si
 - Nada de secretos en el código, los commits ni los logs.
 - Nadie integra su propio cambio sin la aprobación de otra persona.
 - No desplegar en producción sin aprobación de DevOps.
+- Consumo de tokens: un chat por paso y las reglas de .claude/skills/planificar/ahorro-de-tokens.md.
 - Nunca subir al repositorio planillas, volcados ni archivos con datos reales. Las pruebas usan datos anonimizados. Excepción: copias de fuentes oficiales públicas, sin datos personales, en docs/fuentes/ (ver datos-de-referencia.md en la skill arquitectura).
 
 ## Aprobaciones por etapa
@@ -74,7 +75,7 @@ Roles propuestos; confirma y anota el nombre en cada proyecto.
 Aprobación del código en GitHub:
 
 - GitHub no permite aprobar un pull request propio. Si Claude sube las ramas con la cuenta del responsable, ese responsable aparece como autor y no puede registrar la aprobación que exige «Código: otra persona del equipo».
-- Cada proyecto elige una de estas formas y la registra en «Decisiones del proyecto»:
+- Cada proyecto elige una de estas formas y la registra en docs/decisiones.md:
   1. Cuenta de servicio para Claude (recomendada): Claude sube las ramas y abre los pull requests con una cuenta propia, sin permiso para integrar en la rama principal; el responsable revisa y aprueba en GitHub.
   2. Segundo revisor: otra persona del equipo aprueba cada pull request en GitHub.
 - Mientras no exista ninguna de las dos, cada pull request indica en su descripción quién lo revisó y cuándo, y la protección de la rama principal no puede exigir aprobaciones (ver la skill revision).
@@ -101,7 +102,7 @@ Aprobación del código en GitHub:
 
 ## Decisiones del proyecto
 
-- <fecha · decisión · quién la tomó>
+El registro está en docs/decisiones.md, una línea por decisión con fecha, número y quien aprueba. Las decisiones nuevas se agregan allí, no en este archivo (CLAUDE.md se carga completo en cada llamada de Claude). Léelo antes de planificar o cambiar un área ya decidida. Si una decisión cambia una regla de este archivo, la regla se actualiza aquí.
 
 ## Fuera de alcance
 
